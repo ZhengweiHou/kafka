@@ -21,9 +21,11 @@ buildscript {
   repositories {
     mavenCentral()
     jcenter()
-    maven {
-      url "https://plugins.gradle.org/m2/"
-    }
+//      url "https://plugins.gradle.org/m2/"
+    //url "https://maven.aliyun.com/nexus/content/groups/public"
+    maven { url "https://maven.aliyun.com/nexus/content/repositories/central/" }
+    maven { url "http://maven.aliyun.com/nexus/content/groups/public" }
+    maven { url "https://maven.aliyun.com/nexus/content/repositories/gradle-plugin" }
   }
   apply from: file('gradle/buildscript.gradle'), to: buildscript
   apply from: "$rootDir/gradle/dependencies.gradle"
@@ -756,6 +758,9 @@ project(':core') {
     testCompile libs.scalatest
     testCompile libs.slf4jlog4j
     testCompile libs.jfreechart
+
+    // 添加slf4j + log4j2 
+    implementation libs.slf4jlog4j
   }
 
   scoverage {
